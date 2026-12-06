@@ -1,31 +1,43 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_nbrs.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: haait-ba <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 17:00:00 by haait-ba          #+#    #+#             */
+/*   Updated: 2026/12/06 17:00:00 by haait-ba         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "my_printf.h"
 
-int		ft_putnbr_base(unsigned long n, char* base)
+int	ft_putnbr_base(unsigned long n, char *base)
 {
 	int		count;
-	size_t		len;
+	size_t	len;
 	int		i;
 	char	tab[64];
 
 	len = ft_strlen(base);
-	count  = 0;
 	i = 0;
-	if(n == 0)
+	if (n == 0)
 		tab[i++] = base[0];
-	while(n > 0)
+	while (n > 0)
 	{
-		tab[i] = base [n % len];
+		tab[i] = base[n % len];
 		n = n / len;
 		i++;
 	}
-	count += i;
-	while(i > 0)
-		write(1,&tab[--i],1);
+	count = i;
+	while (i > 0)
+		write(1, &tab[--i], 1);
 	return (count);
 }
+
 int	ft_putnbr(long n)
 {
-	int	 count;
+	int				count;
 	unsigned long	nb;
 
 	count = 0;
@@ -39,15 +51,15 @@ int	ft_putnbr(long n)
 	count += ft_putnbr_base(nb, "0123456789");
 	return (count);
 }
-int		print_address(void *ptr)
-{
-	int count;
 
-	if(ptr == NULL)
-		return (write(1,"(nil)",5));
-	count  = 0;
-	if(write(1,"0x",2) == -1)
-		return -1;
-	count = ft_putnbr_base((unsigned long)ptr,"0123456789abcdef");
+int	print_address(void *ptr)
+{
+	int	count;
+
+	if (ptr == NULL)
+		return (write(1, "(nil)", 5));
+	if (write(1, "0x", 2) == -1)
+		return (-1);
+	count = ft_putnbr_base((unsigned long)ptr, "0123456789abcdef");
 	return (count + 2);
 }
