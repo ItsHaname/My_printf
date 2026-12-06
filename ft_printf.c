@@ -30,8 +30,9 @@ static int	ft_format(char c, va_list *ap)
 		return (print_address(va_arg(*ap, void *)));
 	if (c == '%')
 		return (ft_print_char('%'));
-	write(1, "%", 1);
-	return (ft_print_char(c) + 1);
+	if (write(1, "%", 1) == -1 || ft_print_char(c) == -1)
+		return (-1);
+	return (2);
 }
 
 int	ft_printf(const char *format, ...)
@@ -39,21 +40,23 @@ int	ft_printf(const char *format, ...)
 	va_list	ap;
 	int		i;
 	int		count;
+	int		ret;
 
 	va_start(ap, format);
 	i = 0;
 	count = 0;
-	while (format[i])
+	ret = 0;
+	while (format[i] && ret != -1)
 	{
 		if (format[i] == '%' && format[i + 1])
-		{
-			i++;
-			count += ft_format(format[i], &ap);
-		}
+			ret = ft_format(format[++i], &ap);
 		else
-			count += ft_print_char(format[i]);
+			ret = ft_print_char(format[i]);
+		count += ret;
 		i++;
 	}
 	va_end(ap);
+	if (ret == -1)
+		return (-1);
 	return (count);
 }

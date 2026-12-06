@@ -31,25 +31,30 @@ int	ft_putnbr_base(unsigned long n, char *base)
 	}
 	count = i;
 	while (i > 0)
-		write(1, &tab[--i], 1);
+		if (write(1, &tab[--i], 1) == -1)
+			return (-1);
 	return (count);
 }
 
 int	ft_putnbr(long n)
 {
 	int				count;
+	int				ret;
 	unsigned long	nb;
 
 	count = 0;
 	nb = n;
 	if (n < 0)
 	{
-		write(1, "-", 1);
+		if (write(1, "-", 1) == -1)
+			return (-1);
 		nb = -n;
 		count++;
 	}
-	count += ft_putnbr_base(nb, "0123456789");
-	return (count);
+	ret = ft_putnbr_base(nb, "0123456789");
+	if (ret == -1)
+		return (-1);
+	return (count + ret);
 }
 
 int	print_address(void *ptr)
@@ -61,5 +66,7 @@ int	print_address(void *ptr)
 	if (write(1, "0x", 2) == -1)
 		return (-1);
 	count = ft_putnbr_base((unsigned long)ptr, "0123456789abcdef");
+	if (count == -1)
+		return (-1);
 	return (count + 2);
 }
