@@ -1,0 +1,53 @@
+#include "my_printf.h"
+
+int		ft_putnbr_base(unsigned long n, char* base)
+{
+	int		count;
+	size_t		len;
+	int		i;
+	char	tab[64];
+
+	len = ft_strlen(base);
+	count  = 0;
+	i = 0;
+	if(n == 0)
+		tab[i++] = base[0];
+	while(n > 0)
+	{
+		tab[i] = base [n % len];
+		n = n / len;
+		i++;
+	}
+	count += i;
+	while(i > 0)
+		write(1,&tab[--i],1);
+	return (count);
+}
+int	ft_putnbr(long n)
+{
+	int	 count;
+	unsigned long	nb;
+
+	count = 0;
+	nb = n;
+	if (n < 0)
+	{
+		write(1, "-", 1);
+		nb = -n;
+		count++;
+	}
+	count += ft_putnbr_base(nb, "0123456789");
+	return (count);
+}
+int		print_address(void *ptr)
+{
+	int count;
+
+	if(ptr == NULL)
+		return (write(1,"(nil)",5));
+	count  = 0;
+	if(write(1,"0x",2) == -1)
+		return -1;
+	count = ft_putnbr_base((unsigned long)ptr,"0123456789abcdef");
+	return (count + 2);
+}
