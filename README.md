@@ -19,7 +19,8 @@ Supported conversions:
 | `%%` | a percent sign |
 
 The function returns the number of characters printed.
-
+#uml
+<img width="1188" height="725" alt="image" src="https://github.com/user-attachments/assets/e67c6752-09f8-4045-b928-1d529ca89ce2" />
 ### Algorithm and data structure
 
 `ft_printf` walks through the format string one character at a time. Normal characters are written directly. When it finds a `%`, it reads the next character and sends it to `ft_format`, which takes the matching argument with `va_arg` and calls the right helper:
