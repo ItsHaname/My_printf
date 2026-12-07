@@ -11,7 +11,7 @@ $(NAME): $(OBJS)
 	cp $(LIBFT) $(NAME)
 	ar rcs $(NAME) $(OBJS)
 
-%.o: %.c my_printf.h
+%.o: %.c ft_printf.h
 	cc $(CFLAGS) -c $< -o $@
 
 clean:

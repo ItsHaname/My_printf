@@ -46,7 +46,7 @@ make re     # rebuilds everything
 Use it in a program:
 
 ```c
-#include "my_printf.h"
+#include "ft_printf.h"
 
 int main(void)
 {

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "my_printf.h"
+#include "ft_printf.h"
 
 int	ft_print_str(char *str)
 {
