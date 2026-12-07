@@ -30,9 +30,12 @@ static int	ft_format(char c, va_list *ap)
 		return (print_address(va_arg(*ap, void *)));
 	if (c == '%')
 		return (ft_print_char('%'));
-	if (write(1, "%", 1) == -1 || ft_print_char(c) == -1)
-		return (-1);
-	return (2);
+	else
+	{
+		if (write(1, "%", 1) == -1 || ft_print_char(c) == -1)
+			return (-1);
+		return (2);
+	}
 }
 
 int	ft_printf(const char *format, ...)
