@@ -66,4 +66,4 @@ cc -Wall -Wextra -Werror main.c libftprintf.a
 - `man 3 stdarg` (variadic functions)
 - [cppreference: printf](https://en.cppreference.com/w/c/io/fprintf)
 
-**AI usage:** AI was used to write this README. The code was written by me.
+**AI usage:** AI was used only for the design of the project and to make the UML diagram of the project.
