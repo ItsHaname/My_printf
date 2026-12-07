@@ -32,9 +32,8 @@ static int	ft_format(char c, va_list *ap)
 		return (ft_print_char('%'));
 	else
 	{
-		if (write(1, "%", 1) == -1 || ft_print_char(c) == -1)
-			return (-1);
-		return (2);
+		write(1, "%", 1);
+		return (ft_print_char(c) + 1);
 	}
 }
 
